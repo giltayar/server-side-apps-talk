@@ -1,5 +1,23 @@
 @charset 'utf-8';
 
+@view-transition {
+  navigation: auto;
+}
+
+#todo-list-container {
+  view-transition-name: todo-list;
+}
+
+::view-transition-group(todo-list) {
+  animation-duration: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 0s;
+  }
+}
+
 html,
 body {
   margin: 0;

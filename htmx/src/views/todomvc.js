@@ -173,7 +173,7 @@ export function renderTodoMvc(visibleTodos, {totalCount, completedCount, filter}
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta
         name="htmx-config"
-        content='{"defaultSwap":"outerHTML", "noSwap":[204,304,"4xx","5xx"]}'
+        content='{"defaultSwap":"outerHTML", "noSwap":[204,304,"4xx","5xx"], "transitions":true}'
       />
       <title>TodoMVC</title>
       <link rel="stylesheet" href="/todomvc.css" />
