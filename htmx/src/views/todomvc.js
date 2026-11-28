@@ -21,7 +21,7 @@ export function renderTodoMvc(visibleTodos, {totalCount, completedCount, filter}
             hx-target="#todo-list-container"
             hx-select="#todo-list-container"
             hx-push-url="true"
-            hx-on:htmx:after-request="if(event.detail.successful) { document.querySelector('#new-todo').value = ''; document.querySelector('#new-todo').focus(); }"
+            hx-on:htmx:after:request="if(event.detail.ctx.response.raw.ok) { document.querySelector('#new-todo').value = ''; document.querySelector('#new-todo').focus(); }"
           >
             <input
               id="new-todo-filter"
@@ -173,7 +173,7 @@ export function renderTodoMvc(visibleTodos, {totalCount, completedCount, filter}
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta
         name="htmx-config"
-        content='{"defaultSwapStyle":"outerHTML", "disableInheritance":true}'
+        content='{"defaultSwap":"outerHTML", "noSwap":[204,304,"4xx","5xx"]}'
       />
       <title>TodoMVC</title>
       <link rel="stylesheet" href="/todomvc.css" />

@@ -2,7 +2,7 @@ export async function waitForHtmx(page, f) {
   try {
     await page.evaluate(() =>
       window.addEventListener(
-        'htmx:afterSettle',
+        'htmx:finally:request',
         () =>
           //@ts-ignore
           (window.TEST_isHtmxSettled = true),

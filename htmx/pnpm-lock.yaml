@@ -20,15 +20,15 @@ importers:
         specifier: ^3.1.1
         version: 3.1.1
       htmx.org:
-        specifier: ^2.0.10
-        version: 2.0.10
+        specifier: ^4.0.2
+        version: 4.0.2
       vhtml:
         specifier: ^2.2.0
         version: 2.2.0
     devDependencies:
       '@playwright/test':
-        specifier: ^1.59.1
-        version: 1.59.1
+        specifier: ^1.65.1
+        version: 1.65.1
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
@@ -295,12 +295,12 @@ packages:
         integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==,
       }
 
-  '@playwright/test@1.59.1':
+  '@playwright/test@1.65.1':
     resolution:
       {
-        integrity: sha512-PG6q63nQg5c9rIi4/Z5lR5IVF7yU5MqmKaPOe0HSc0O2cX1fPi96sUQu5j7eo4gKCkB2AnNGoWt7y4/Xx3Kcqg==,
+        integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==,
       }
-    engines: {node: '>=18'}
+    engines: {node: '>=20'}
     hasBin: true
 
   '@types/node@25.6.0':
@@ -511,14 +511,6 @@ packages:
       }
     engines: {node: '>=20'}
 
-  fsevents@2.3.2:
-    resolution:
-      {
-        integrity: sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==,
-      }
-    engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
-    os: [darwin]
-
   glob@13.0.6:
     resolution:
       {
@@ -532,11 +524,12 @@ packages:
         integrity: sha512-983Vyg8NwUE7JkZ6NmOqpCZ+sh1bKv2iYTlUkzlWmA5JD2acKoxd4KVxbMmxX/85mtfdnDmTFoNKcg5DGAvxNQ==,
       }
 
-  htmx.org@2.0.10:
+  htmx.org@4.0.2:
     resolution:
       {
-        integrity: sha512-kdeJe7ZVwaS6QMz/ebBIVtZdpwen6L0OQ5GOhPV9MKBb196TCZeZu4yA7ZIQsaLKv7EpXz+So7KSXNuHXhj7Cw==,
+        integrity: sha512-rt+yUQwgQXLhpMZQZmT97vP9wiThqfTyxsPy60WntlQHKyS0o4uBCbcdNWOTh6n5LCCPuI8WYSQedP1K7xaQlQ==,
       }
+    hasBin: true
 
   http-errors@2.0.1:
     resolution:
@@ -651,20 +644,20 @@ packages:
       }
     hasBin: true
 
-  playwright-core@1.59.1:
+  playwright-core@1.65.1:
     resolution:
       {
-        integrity: sha512-HBV/RJg81z5BiiZ9yPzIiClYV/QMsDCKUyogwH9p3MCP6IYjUFu/MActgYAvK0oWyV9NlwM3GLBjADyWgydVyg==,
+        integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==,
       }
-    engines: {node: '>=18'}
+    engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.59.1:
+  playwright@1.65.1:
     resolution:
       {
-        integrity: sha512-C8oWjPR3F81yljW9o5OxcWzfh6avkVwDD2VYdwIGqTkl+OGFISgypqzfu7dOe4QNLL2aqcWBmI3PMtLIK233lw==,
+        integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==,
       }
-    engines: {node: '>=18'}
+    engines: {node: '>=20'}
     hasBin: true
 
   prettier@3.8.3:
@@ -929,9 +922,9 @@ snapshots:
 
   '@pinojs/redact@0.4.0': {}
 
-  '@playwright/test@1.59.1':
+  '@playwright/test@1.65.1':
     dependencies:
-      playwright: 1.59.1
+      playwright: 1.65.1
 
   '@types/node@25.6.0':
     dependencies:
@@ -1053,9 +1046,6 @@ snapshots:
       fast-querystring: 1.1.2
       safe-regex2: 5.1.1
 
-  fsevents@2.3.2:
-    optional: true
-
   glob@13.0.6:
     dependencies:
       minimatch: 10.2.5
@@ -1064,7 +1054,7 @@ snapshots:
 
   htm@3.1.1: {}
 
-  htmx.org@2.0.10: {}
+  htmx.org@4.0.2: {}
 
   http-errors@2.0.1:
     dependencies:
@@ -1149,13 +1139,11 @@ snapshots:
       sonic-boom: 4.2.1
       thread-stream: 4.0.0
 
-  playwright-core@1.59.1: {}
+  playwright-core@1.65.1: {}
 
-  playwright@1.59.1:
+  playwright@1.65.1:
     dependencies:
-      playwright-core: 1.59.1
-    optionalDependencies:
-      fsevents: 2.3.2
+      playwright-core: 1.65.1
 
   prettier@3.8.3: {}
 

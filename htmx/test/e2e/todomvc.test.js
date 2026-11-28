@@ -29,6 +29,30 @@ test.describe('TodoMVC E2E Tests', () => {
     await expect(todoMvc.todoList().items().locator).toHaveCount(1)
     await expect(todoMvc.todoList().items().item('Buy groceries').locator).toBeVisible()
     await expect(todoMvc.footer().todoCount().locator).toContainText('1 item left')
+    await expect(todoMvc.newTodoInput().locator).toHaveValue('')
+    await expect(todoMvc.newTodoInput().locator).toBeFocused()
+  })
+
+  test('should preserve the list and input when adding a todo fails', async ({page}) => {
+    const todoMvc = createTodoMvcPageModel(page)
+
+    await todoMvc.newTodoInput().locator.fill('Existing task')
+    await waitForHtmx(page, () => todoMvc.newTodoInput().locator.press('Enter'))
+
+    await page.route('**/new', (route) =>
+      route.fulfill({
+        status: 500,
+        contentType: 'text/html',
+        body: '<div id="todo-list-container">Server error</div>',
+      }),
+    )
+
+    await todoMvc.newTodoInput().locator.fill('Unsaved task')
+    await waitForHtmx(page, () => todoMvc.newTodoInput().locator.press('Enter'))
+
+    await expect(todoMvc.todoList().items().locator).toHaveCount(1)
+    await expect(todoMvc.todoList().items().item('Existing task').locator).toBeVisible()
+    await expect(todoMvc.newTodoInput().locator).toHaveValue('Unsaved task')
   })
 
   test('should allow marking a todo as completed', async ({page}) => {

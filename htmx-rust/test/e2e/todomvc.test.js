@@ -29,6 +29,8 @@ test.describe('TodoMVC E2E Tests', () => {
     await expect(todoMvc.todoList().items().locator).toHaveCount(1)
     await expect(todoMvc.todoList().items().item('Buy groceries').locator).toBeVisible()
     await expect(todoMvc.footer().todoCount().locator).toContainText('1 item left')
+    await expect(todoMvc.newTodoInput().locator).toHaveValue('')
+    await expect(todoMvc.newTodoInput().locator).toBeFocused()
   })
 
   test('should allow marking a todo as completed', async ({page}) => {

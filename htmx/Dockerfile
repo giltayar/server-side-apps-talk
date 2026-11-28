@@ -17,7 +17,6 @@ RUN pwd #
 # install dependencies
 COPY package.json pnpm-lock.yaml ./
 RUN --mount=type=secret,id=npmrc,target=.npmrc pnpm install --frozen-lockfile --prod
-RUN pnpm cache clean
 
 # Copy application files
 COPY . .
